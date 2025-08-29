@@ -1,13 +1,14 @@
 :root {
-    --bg-fond: #e02a2a9d;
-    --bg-sidebar: #2e2efe9f;
-    --bg-navbar: #15bcd5;
+    --bg-fondo: #e02a2a9d;
+    --bg-sidebar: linear-gradient(to top, #130239, #100c40, #0d1346, #0a1a4c, #062052, #062052, #062052, #062052, #0a1a4c, #0d1346, #100c40, #130239);
+    --bg-navbar: rgb(255, 255, 255);
 }
 
 body {
     margin: 0;
     padding: 0;
     overflow-y: auto;
+
 }
 
 .main-content {
@@ -16,21 +17,248 @@ body {
     transition: all .6s ease-in-out;
 }
 
-main-content.toogle {
+.main-content.toggle {
     padding-left: 0px;
     padding-top: 60px;
 }
 
+/***  ESTILOS SIDEBAR ***/
 .sidebar {
     position: fixed;
     width: 250px;
     height: 100vh;
     min-height: 80vh;
     transition: all .6s ease-in-out;
-    z-index: 10000;
+    z-index: 1000;
+}
+
+
+.sidebar.toggle {
+    margin-left: -400px;
+}
+
+.toggle-content.toggle {
+    margin: 0;
 }
 
 .sidebar-content {
-    background-color: var(--bg-sidebar);
+    background: var(--bg-sidebar);
     height: 100%;
+    min-height: 600px;
+    padding: 15px 6px;
+    overflow-y: auto;
+}
+
+.sidebar-content::-webkit-scrollbar {
+    width: 6px;
+    background: #ffffff;
+}
+
+.sidebar-content::-webkit-scrollbar-thumb {
+    background-color: #075c7eb0;
+    border-radius: 10px;
+}
+
+
+.side-header {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px 0;
+    border-bottom: 1px dotted rgba(255, 255, 255, 0.397);
+}
+
+.side-header .title-company {
+    text-align: center;
+    padding-bottom: 5px;
+}
+
+.side-header .title-company a {
+    text-align: center;
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.side-header .title-company a .icon {
+    color: #07d2f1fd;
+    text-shadow: 1px 1px 6px #77f303;
+    font-size: 22px;
+}
+
+.side-header .content-data span {
+    display: block;
+    padding: 5px 0;
+    width: 100%;
+    color: #fff;
+    padding-left: 25px;
+}
+
+.icon {
+    color: #07d2f1fd;
+    text-shadow: 1px 1px 6px #77f303e3;
+}
+
+.side-body {
+    margin-top: 10px;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px 0;
+}
+
+
+.body-content-add {
+    display: flex;
+    width: 100%;
+    padding-left: 10px;
+}
+
+
+.body-content-add .icon-add {
+    font-size: 28px;
+    color: #15bcd5;
+}
+
+.body-content-add .link {
+    width: 100%;
+}
+
+.body-content-add .link a {
+    color: #c3caca;
+    text-decoration: none;
+    display: block;
+    padding: 10px 0;
+    padding-left: 17px;
+    font-weight: 600;
+    border-radius: 50px;
+}
+
+.side-body .content-data {
+    margin: 15px 0;
+    width: 100%;
+    background: rgba(195, 223, 247, 0.068);
+    border-radius: 10px;
+}
+
+.side-body .content-data .side-item {
+    list-style: none;
+    width: auto;
+    padding: 0;
+    margin: 0;
+}
+
+.side-body .content-data .side-item>li {
+    padding: 6px 8px;
+    width: auto;
+    border-bottom: 1px dotted rgba(9, 196, 243, 0.219);
+}
+
+.side-body .content-data .side-item li:hover,
+.body-content-add:hover {
+    background: rgba(219, 229, 230, 0.205);
+    border-radius: 10px;
+}
+
+.side-body .content-data .side-item .item-side>a {
+    color: #c4bfbf;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+}
+
+.side-body .content-data .side-item .item-side a:hover {
+    color: #06f77e;
+}
+
+.toggle-close {
+    position: absolute;
+    top: -8px;
+    right: 5px;
+    display: none;
+}
+
+.toggle-close button {
+    border-radius: 80%;
+    border: none;
+    background: none;
+    color: #ffffffc4;
+    font-size: 25px;
+}
+
+
+.item-side {
+    position: relative;
+    overflow: hidden;
+}
+
+/******/
+.icon-list {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 20px;
+    color: #05f37cc5;
+    transition: all .5s ease-in;
+}
+
+.dropdown-side {
+    list-style: none;
+    height: 0;
+    transition: all .5s ease-in;
+    margin-left: -15px;
+}
+
+.dropdown-side li {
+    border-bottom: 1px dotted rgba(245, 238, 238, 0.178) !important;
+}
+
+.dropdown-side li:last-child {
+    border: none !important;
+}
+
+.dropdown-side li a {
+    display: block;
+    color: #c3caca;
+    padding: 10px;
+    text-decoration: none;
+}
+
+.dropdown-side li:hover {
+    background: rgba(254, 254, 255, 0.048) !important;
+
+}
+
+.dropdown-item-side.arrow>.icon-list {
+    transform: rotate(180deg);
+}
+
+
+
+/*** FIN ESTILOS SIDEBAR ***/
+
+
+/***MEDIA QUERYS ***/
+@media screen and (max-width:950px) {
+    .sidebar {
+        width: 250px;
+        margin-left: -100%;
+    }
+
+    .toggle-content {
+        margin: 0;
+    }
+
+    .sidebar.toggle {
+        margin-left: 0;
+    }
+
+
+    .toggle-close {
+        display: block;
+    }
+
+    .main-content {
+        padding-left: 0;
+    }
+
 }

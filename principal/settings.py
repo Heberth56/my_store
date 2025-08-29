@@ -21,8 +21,6 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'usuarios',
     'productos',
-    'ventas',
-    'clientes'
 ]
 
 MIDDLEWARE = [
@@ -54,14 +52,18 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'principal.wsgi.application'
 
+# 'CLIENT': {
+#             'host': 'mongodb://localhost:27017',
+#         }
+
 DATABASES = {
     'default': {
         'ENGINE': 'djongo',
         'NAME': 'my_store',
         'ENFORCE_SCHEMA': False,
         'CLIENT': {
-            'host': 'mongodb://localhost:27017',
-        }  
+            'host': 'mongodb+srv://dedstinguerdsds:ceam12345@cluster0.njoajat.mongodb.net/my_store',            
+        }
     }
 }
 

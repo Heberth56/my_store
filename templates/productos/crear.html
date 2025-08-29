@@ -1,0 +1,11 @@
+{% extends 'plantilla.html' %} {% block title %} Productos {% endblock title %}
+{% block content %}
+    <div class="card mt-3-col-md-7 mx-auto">
+        <div class="card-header bg-info fw-bold">AGREGAR NUEVO PRODUCTO</div>
+        <div class="card-body">
+            <h4 class="card-title">Datos del producto</h4>
+            {% include 'productos/form.html' %}
+        </div>
+    </div>
+{% endblock content %}
+

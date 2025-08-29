@@ -1,0 +1,43 @@
+{% extends 'plantilla.html' %} {% block title %} Listado de productos {% endblock title %}
+{% block content %}
+<div class="card bg_fondo text-white">
+    <div class="card-header">
+        <a href="{% url 'agrega_prod' %}" class="btn btn-info fw-bold"> Agregar nuevo</a>
+    </div>
+    <div class="card-body">
+        <h4 class="card-title text-dark">LISTADO DE PRODUCTOS</h4>
+        <div class="table-responsive">
+            <table class="table">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Descripción</th>
+                        <th scope="col">Precio</th>
+                        <th scope="col">Stock</th>
+                        <th scope="col">Disponible</th>
+                        <th scope="col">Opciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for producto in productos  %}
+                        <tr>
+                            <td>{{ producto.nombre }}</td>
+                            <td>{{ producto.descripcion }}</td>
+                            <td>{{ producto.precio }}</td>
+                            <td>{{ producto.stock }}</td>
+                            <td>{% if producto.disponible %} Si {% else %} No {% endif %}</td>
+                            <td>
+                                <div>
+                                    <a href="{% url 'edit_prod' producto.pk %}" class="btn btn-warning btn-sm"><i class="fa fa-pencil"></i> Editar</a>
+                                    <a href="{% url 'del_prod' producto.pk %}" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i> Eliminar</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+{% endblock content %}

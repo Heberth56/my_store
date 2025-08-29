@@ -1,27 +1,63 @@
 <aside>
   <div class="sidebar">
-    <div class="toogle-close">
-      <button class="button-toggle-close" type="button">close</button>
+    <div class="toggle-close">
+      <button class="button-toggle-close" type="button">
+        <i class="fa fa-times" aria-hidden="true"></i>
+      </button>
     </div>
     <div class="sidebar-content">
       <div class="side-header">
-        <div class="title-company">My store</div>
-        <div class="content data">administrador</div>
+        <div class="title-company">
+          <a href="#s"
+            ><i class="fa fa-ravelry icon" aria-hidden="true"></i> &nbsp; MY
+            STORE</a
+          >
+        </div>
+        <div class="content-data">
+          <span class="user"
+            ><i class="fa fa-user-circle-o icon" aria-hidden="true"></i> &nbsp;
+            miadm</span
+          >
+          <span class="role"
+            ><i class="fa fa-bolt icon" aria-hidden="true"></i>&nbsp; &nbsp;
+            Administrador</span
+          >
+        </div>
       </div>
       <div class="side-body">
         <div class="body-content-add">
-          <div class="icon-add">agregar</div>
-          <div class="link">HOME</div>
+          <div class="icon-add">
+            <i class="fa fa-home" aria-hidden="true"></i>
+          </div>
+          <div class="link">
+            <a href="{% url 'inicio' %}">HOME</a>
+          </div>
         </div>
         <div class="content-data">
           <ul class="side-item">
             <li class="item-side">
-              <a href="" class="dropdown-item-side">
-                Usuarios
-                <span>icon</span>
+              <a href="#" class="dropdown-item-side">
+                <i class="fa fa-sitemap"></i>
+                Productos
+                <span class="icon-list">
+                  <i class="fa fa-caret-down"></i>
+                </span>
               </a>
+              <ul class="dropdown-side">
+                <li><a href="{% url 'agrega_prod' %}"><i class="fa fa-caret-right"></i> Agregar producto</a></li>
+                <li><a href="{% url 'lista_prod' %}"><i class="fa fa-caret-right"></i> Listado de productos</a></li>
+              </ul>
             </li>
+
           </ul>
+        </div>
+        <div class="body-content-add">
+          <div class="icon-add active">
+            <i class="fa fa-power-off" aria-hidden="true"></i>
+          </div>
+          <div class="link active">
+            <a href="#s">SALIR</a>
+          </div>
         </div>
       </div>
     </div>
